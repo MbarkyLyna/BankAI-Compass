@@ -1,0 +1,29 @@
+# Checklist de prérequis. "acquis" représente le profil de maturité de l'établissement évalué.
+data:
+  libelle: Données
+  items:
+    - {id: D1, libelle: Catalogue de données et propriétaires identifiés, acquis: true}
+    - {id: D2, libelle: Qualité des données mesurée et suivie, acquis: true}
+    - {id: D3, libelle: Entrepôt / lac de données centralisé, acquis: false}
+    - {id: D4, libelle: Historique exploitable (>= 3 ans) sur les périmètres cibles, acquis: true}
+gouvernance:
+  libelle: Gouvernance
+  items:
+    - {id: G1, libelle: Comité IA et sponsor exécutif nommés, acquis: false}
+    - {id: G2, libelle: Politique de gestion du risque modèle (validation, suivi), acquis: false}
+    - {id: G3, libelle: Cadre conformité (RGPD, exigences du régulateur, explicabilité), acquis: true}
+    - {id: G4, libelle: Processus de revue éthique et biais, acquis: false}
+talents:
+  libelle: Talents
+  items:
+    - {id: T1, libelle: Équipe data science / ML en place, acquis: true}
+    - {id: T2, libelle: Data engineers et profils MLOps, acquis: false}
+    - {id: T3, libelle: Référents métier mobilisables par cas d'usage, acquis: true}
+    - {id: T4, libelle: Plan de montée en compétences des équipes, acquis: false}
+infrastructure:
+  libelle: Infrastructure
+  items:
+    - {id: I1, libelle: Environnement d'expérimentation sécurisé, acquis: true}
+    - {id: I2, libelle: Chaîne de déploiement et monitoring des modèles (MLOps), acquis: false}
+    - {id: I3, libelle: Intégration possible avec le système d'information cœur, acquis: true}
+    - {id: I4, libelle: Capacités de calcul évolutives (cloud ou on-premise), acquis: false}

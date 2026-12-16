@@ -1,0 +1,13 @@
+id,cas_usage,domaine,impact,faisabilite,risque,prerequis
+UC01,Détection de fraude transactionnelle en temps réel,Risques & conformité,5,3,4,data;infrastructure;gouvernance
+UC02,Scoring de crédit enrichi par ML,Crédit,5,3,5,data;gouvernance;talents
+UC03,Assistant virtuel client (FAQ et services courants),Relation client,4,4,3,data;infrastructure
+UC04,Automatisation du KYC / extraction documentaire,Conformité,4,4,3,data;gouvernance
+UC05,Prédiction d'attrition client,Marketing,4,5,2,data;talents
+UC06,Recommandation de produits personnalisée,Marketing,3,4,2,data
+UC07,Copilote conseiller (synthèse de dossiers clients),Réseau d'agences,4,4,3,data;gouvernance;infrastructure
+UC08,Détection d'anomalies comptables,Finance,3,4,2,data
+UC09,Prévision de trésorerie des agences,Opérations,3,5,1,data;talents
+UC10,Surveillance AML par graphes,Conformité,5,2,4,data;infrastructure;talents;gouvernance
+UC11,Optimisation du réseau de distributeurs automatiques,Opérations,2,4,1,data
+UC12,Analyse de sentiment des réclamations,Relation client,2,5,1,data

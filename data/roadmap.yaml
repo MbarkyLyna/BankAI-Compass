@@ -1,0 +1,7 @@
+phases:
+  - {numero: 1, nom: Fondations et gains rapides, horizon: 0-6 mois,
+     objectifs: [Mettre en place la gouvernance IA, Livrer 1 à 2 quick wins à forte valeur, Combler les prérequis bloquants]}
+  - {numero: 2, nom: Industrialisation, horizon: 6-18 mois,
+     objectifs: [Déployer une chaîne MLOps commune, Lancer les paris stratégiques en pilote, Étendre les quick wins]}
+  - {numero: 3, nom: Passage à l'échelle, horizon: 18-36 mois,
+     objectifs: [Généraliser les cas d'usage validés, Mesurer la valeur de façon continue, Traiter les cas d'usage différés]}
