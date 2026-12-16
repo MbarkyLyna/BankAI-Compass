@@ -1,63 +1,63 @@
-# 🧭 BankAI Compass
+# BankAI Compass
 
-**Framework d'adoption de l'IA pour une banque** : prioriser les cas d'usage, vérifier les prérequis, planifier le déploiement.
+**An AI adoption framework for banks:** prioritize use cases, assess readiness, and plan the rollout.
 
-Application interactive (Streamlit) et moteur de décision en Python, pilotés par des fichiers de configuration simples (CSV / YAML).
+An interactive Streamlit application and a Python decision engine, driven by simple configuration files (CSV / YAML).
 
-## Une démarche en 3 volets
+## A three-part approach
 
-| Volet | Question traitée | Livrable |
+| Part | Question addressed | Deliverable |
 |---|---|---|
-| **1. Priorisation** | Par où commencer ? | Matrice de scoring des cas d'usage selon **impact**, **faisabilité** et **risque**, avec catégorisation (Quick win, Pari stratégique, Opportunité, À différer) |
-| **2. Prérequis** | Sommes-nous prêts ? | Checklist en 4 dimensions : **données**, **gouvernance**, **talents**, **infrastructure**, avec score de maturité par dimension |
-| **3. Feuille de route** | Dans quel ordre déployer ? | Plan en **3 phases** (0-6 mois, 6-18 mois, 18-36 mois) qui croise la priorité de chaque cas d'usage avec la maturité de l'établissement |
+| **1. Prioritization** | Where do we start? | Use case scoring matrix based on **impact**, **feasibility** and **risk**, with categorization (Quick win, Strategic bet, Opportunity, Defer) |
+| **2. Prerequisites** | Are we ready? | Checklist across four dimensions: **data**, **governance**, **talent** and **infrastructure**, with a maturity score per dimension |
+| **3. Roadmap** | In what order do we deploy? | **Three-phase** plan (0-6 months, 6-18 months, 18-36 months) that combines each use case's priority with the institution's maturity |
 
-## Comment ça fonctionne
+## How it works
 
-- **Score** = moyenne pondérée de l'impact, de la faisabilité et de la maîtrise du risque (risque inversé), sur une échelle de 1 à 5. Les pondérations sont réglables en direct.
-- **Catégorie** : impact ≥ 4 et faisabilité ≥ 4 → *Quick win* ; impact ≥ 4 seul → *Pari stratégique* ; faisabilité ≥ 4 seule → *Opportunité* ; sinon → *À différer*.
-- **Phase** : définie par la catégorie, puis décalée d'une phase lorsqu'un prérequis requis par le cas d'usage est sous le seuil de maturité de 50 %. Les prérequis à renforcer sont signalés dans la feuille de route.
+- **Score**: weighted average of impact, feasibility and risk control (risk is inverted, so lower risk scores higher), on a 1 to 5 scale. Weights are adjustable in real time.
+- **Category**: impact >= 4 and feasibility >= 4 gives a *Quick win*; impact >= 4 alone gives a *Strategic bet*; feasibility >= 4 alone gives an *Opportunity*; otherwise *Defer*.
+- **Phase**: set by category, then pushed back one phase when a prerequisite required by the use case falls below the 50% maturity threshold. Prerequisites to strengthen are flagged in the roadmap.
 
-## Démarrage rapide
+## Quick start
 
 ```bash
-git clone <url-du-depot>
-cd bankai-compass
-python -m venv .venv && source .venv/bin/activate   # Windows : .venv\Scripts\activate
+git clone https://github.com/MbarkyLyna/BankAI-Compass.git
+cd BankAI-Compass
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Tests : `pytest`
+Run the tests with `pytest`.
 
-## Structure
+## Project structure
 
 ```
 bankai-compass/
-├── app.py                  # Interface Streamlit (3 onglets)
+├── app.py                  # Streamlit interface (3 tabs)
 ├── compass/
-│   ├── scoring.py          # Matrice de scoring et catégorisation
-│   ├── readiness.py        # Maturité par dimension
-│   └── roadmap.py          # Affectation aux 3 phases
+│   ├── scoring.py          # Scoring matrix and categorization
+│   ├── readiness.py        # Maturity per dimension
+│   └── roadmap.py          # Phase assignment
 ├── data/
-│   ├── use_cases.csv       # Cas d'usage et notes (1 à 5)
-│   ├── prerequisites.yaml  # Checklist de prérequis
-│   └── roadmap.yaml        # Phases, horizons, objectifs
+│   ├── use_cases.csv       # Use cases and ratings (1 to 5)
+│   ├── prerequisites.yaml  # Prerequisites checklist
+│   └── roadmap.yaml        # Phases, horizons, objectives
 └── tests/
 ```
 
-## Adapter le framework à un établissement
+## Adapting the framework to an institution
 
-1. Remplacer ou compléter `data/use_cases.csv` (une ligne par cas d'usage, notes de 1 à 5, dimensions requises).
-2. Ajuster `data/prerequisites.yaml` pour refléter le niveau de maturité réel.
-3. Modifier `data/roadmap.yaml` pour changer les phases et les horizons.
+1. Replace or extend `data/use_cases.csv` (one row per use case, ratings from 1 to 5, required dimensions).
+2. Update `data/prerequisites.yaml` to reflect the institution's actual maturity.
+3. Edit `data/roadmap.yaml` to change phases and horizons.
 
-Aucun code à modifier : l'application et la feuille de route se recalculent automatiquement.
+No code changes needed: the scoring, readiness assessment and roadmap recompute automatically. The reference dataset and interface labels are in French and can be localized by editing the data files and `app.py`.
 
 ## Stack
 
-Python · pandas · Streamlit · Plotly · PyYAML · pytest
+Python, pandas, Streamlit, Plotly, PyYAML, pytest
 
-## Licence
+## License
 
 MIT
